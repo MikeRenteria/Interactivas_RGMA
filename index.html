@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EvoTecno Tecnología e Inovación</title>
+        <link rel="stylesheet" href="styles_index.css">
+    </head>
+    <body>
+        <script src="main.js"></script>
+        <header>
+            <div class="top-bar">
+                <div class="top-left">
+                    <a href="index.html"><img src="logo.png" alt="Logo" class="logo"></a>
+                    <a href="index.html">EvoTecno</a>
+                </div>
+                <div class="top-right">
+                    <a href="">Iniciar sesión</a>
+                    |
+                    <a href="">Registrarse</a>
+                </div>
+            </div>
+            <!-- Menú principal que sera hamburguesa-->
+            <button id="abrir" class="abrir-menu">Abrir</button>
+            <nav class="nav" id="nav">
+                <button id="cerrar" class="cerrar-menu">Cerrar</button>
+                <ul class="nav-list">
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Catálogo</a></li>
+                    <li><a href="#">Lista de Deseados</a></li>
+                    <li><a href="#">Nuevos Producto</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                </ul>
+            </nav>
+        </header>
+
+<!--
+        <div class="main-menu">
+            <a href="">Inicio</a>
+            <a href="">Catálogo</a>
+            <a href="">Lista de Deseados</a>
+            <a href="">Nuevos Productos</a>
+            <a href="">Ofertas</a>
+        </div>
+-->
+        <!-- Producto principal -->
+         <div class="main-product">
+            <div class="box">
+                <img src="pc.avif" alt="">
+            </div>
+            <div class="box">
+                <h1>Descubre los increíbles productos de nueva generación</h1>
+            </div>
+         </div>
+         <h1 class="title-Products">Nuestros productos</h1>
+        <!-- Carrusel de dispositivos -->
+        <div class="carousel">
+            <!-- dispositivo 1 -->
+            <div class="device-slide active">
+                <img class="device-image" src="laptop.jpg" alt="">
+                <h1 class="device-title">Laptop Asus</h1>
+                <p class="device-author">$28,642.98</p>
+                <p class="device-description">
+                    Asus portatil Laptop TUF Gaming 15.6 FHD/AMD RYZEN 7 3750H/8GB/DD 512GB M.2 SSD/GEFORCE GTX1650 4GB/HDMI/USB 2.0/USB 3.2/BLUETOOTH/RJ45/WEBCAM/TECLADO NUMERICO/NEGRA/WIN10 Home
+            </div>
+            <!-- dispositivo 2 -->
+            <div class="device-slide">
+                <img class="device-image" src="audifonos.jpg" alt="">
+                <h1 class="device-title">Sony Audífonos para Estudio Profesional MDR-M1</h1>
+                <p class="device-author">$4,399.00</p>
+                <p class="device-description">
+                    La reproducción de banda ultra-ancha y una estructura acústica cerrada con alto aislamiento de sonido permiten un monitoreo detallado y preciso para una amplia gama de flujos de trabajo de producción de audio.
+                </p>
+            </div>
+            <!-- dispositivo 3 -->
+            <div class="device-slide">
+                <img class="device-image" src="iphone.jpg" alt="">
+                <h1 class="device-title">iPhone 17 Pro Max</h1>
+                <p class="device-author">$35,999.00</p>
+                <p class="device-description">
+                    El iPhone más potente hasta la fecha. Batería de larga duración. Nuestra mejor pantalla hasta la fecha con Ceramic Shield 2 en la parte frontal, el potente chip A19 Pro, cámaras traseras de 48 MP y la nueva cámara frontal Center Stage.
+                </p>
+            </div>
+            <!-- Flechas de navegación -->
+            <span class="nav-arrow left" onclick="moveSlide(-1)">&#10094;</span>
+            <span class="nav-arrow right" onclick="moveSlide(1)">&#10095;</span>
+        </div>
+        <!-- JavaScript para el carrusel -->
+        <script>
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.device-slide');
+
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                currentSlide = (n + slides.length) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+
+            function moveSlide(n) {
+            showSlide(currentSlide + n);
+            }
+        </script>
+    </body>
+</html>
